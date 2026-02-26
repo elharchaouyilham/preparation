@@ -1,0 +1,23 @@
+<?php
+class Commande
+{
+    private $produits = [];
+    const TVA = 0.2;
+
+
+    public function ajouterProduit(produit $produit)
+    {
+        $this->produits[] = $produit;
+    }
+    public function calculerTotal()
+    {
+        $total = 0;
+        foreach ($this->produits as $produit) {
+            $total += $produit->getPrix;
+        }
+    }
+    public function calculerTotalTTC()
+    {
+        return $this->calculerTotal() * (1 +self::TVA);
+    }
+}
